@@ -1,5 +1,5 @@
 # Where Havn looks for newer versions of itself, and the public half of the key
 # they are signed with. Built into the program. Written by
 # `cargo xtask release-key`; a build without a key never looks for updates.
-public_key = ""
-feed = ""
+public_key = "SuD1QObIPXBiWYPf00UkYIwvtKZFZmBU1cMGVypJGNA="
+feed = "https://github.com/Theoistic/Havn/releases/latest/download"
