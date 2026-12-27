@@ -64,16 +64,13 @@ There is also an [HTTP API](https://theoistic.github.io/Havn/docs/http-api/), an
 
 **In your browser.** The [demo](https://theoistic.github.io/Havn/demo/) is the real web UI on a simulated cluster. Press anything: nothing leaves your browser.
 
-**On your own computer.** You need [Rust](https://rustup.rs) to build Havn. On Debian and Ubuntu, first run `apt install build-essential git pkg-config libssl-dev`.
+**On your own computer.** Download the program for Linux or Windows from [Releases](https://github.com/Theoistic/Havn/releases/latest). It is one file and needs no other. Name it `havn`, on Linux make it executable with `chmod +x havn`, and run it in its folder:
 
 ```sh
-git clone https://github.com/Theoistic/Havn.git
-cd Havn
-cargo xtask dist
-target/release/havn server --proxy --proxy-http 127.0.0.1:8080 --proxy-https 127.0.0.1:8443
+./havn server --proxy --proxy-http 127.0.0.1:8080 --proxy-https 127.0.0.1:8443
 ```
 
-The last line runs Havn with the Docker you have. It prints a link that makes you the first admin. [Try Havn](https://theoistic.github.io/Havn/docs/try-havn/) has the details, and a way to run it without Docker.
+This runs Havn with the Docker you have. It prints a link that makes you the first admin. [Try Havn](https://theoistic.github.io/Havn/docs/try-havn/) has the details, and a way to run it without Docker.
 
 **On a server.** You need Linux with systemd and Docker, ports 80 and 443, and two DNS records. The [installation guide](https://theoistic.github.io/Havn/docs/install/) goes from an empty server to a Havn you can sign in to, and [your first app](https://theoistic.github.io/Havn/docs/first-app/) goes on from there.
 

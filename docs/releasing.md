@@ -4,16 +4,20 @@ Havn updates itself from the releases of this repository on GitHub. Once a day a
 
 A release is signed on your own computer, with a key that GitHub never has. An installation takes nothing that is not signed with it, so whoever gets into the repository or its workflows cannot send a program of their own to every server.
 
-## Once: make the release key
+## The release key
 
-There is no key yet: `packaging/release.toml` is empty, and a Havn built like that never looks for a newer version. Make the key before the first release, because only a Havn that was built with it can update itself:
+The releases here are signed with one key, which was made once:
+
+- **The private key** is not in the repository. Keep it outside, with a copy in a safe place, and never commit it. The commands below expect it in `../havn-release.key`.
+- **The public key and the address of the releases** are in `packaging/release.toml` and are built into every Havn.
+
+Do not make another key for this repository. The installations there are take only what is signed with this one, so after a change each has to be updated by hand.
+
+A fork that publishes its own releases needs a key of its own. Set `public_key` and `feed` in `packaging/release.toml` to `""`, run this with your repository in the address, and commit the file:
 
 ```sh
-cargo xtask release-key ../havn-release.key --feed https://github.com/Theoistic/Havn/releases/latest/download
+cargo xtask release-key ../havn-release.key --feed https://github.com/<owner>/<repository>/releases/latest/download
 ```
-
-- **The private key** is in `../havn-release.key`, outside the repository. Keep a copy in a safe place, and never commit it. If it is lost, the installations there are take no other release, and each has to be updated by hand.
-- **The public key and the address** are now in `packaging/release.toml`. Commit that file.
 
 `releases/latest/download` always leads to the newest published release. Drafts and pre-releases are not found there.
 
