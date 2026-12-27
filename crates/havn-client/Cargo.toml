@@ -1,0 +1,22 @@
+[package]
+name = "havn-client"
+description = "A typed client for the Havn API. Used by the CLI natively and by the web UI in the browser."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+# HTTPS for native builds. In the browser the page's own TLS is used, so
+# the web UI leaves this off.
+tls = ["reqwest/rustls"]
+
+[dependencies]
+havn-api-types.workspace = true
+havn-ui-contract.workspace = true
+reqwest = { workspace = true, features = ["json", "query"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

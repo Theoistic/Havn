@@ -1,0 +1,18 @@
+[package]
+name = "havn-ui-contract"
+description = "What the web UI and whatever stands behind it say to each other: the snapshot, the commands, the answers. Plain data, serialisable, for the browser and the server alike."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+havn-types.workspace = true
+jiff.workspace = true
+jiff-tzdb.workspace = true
+serde = { workspace = true, features = ["rc"] }
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

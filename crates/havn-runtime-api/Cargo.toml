@@ -1,0 +1,15 @@
+[package]
+name = "havn-runtime-api"
+description = "The plug-in boundary for container engines. The only runtime crate havn-engine may depend on."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+futures-core.workspace = true
+havn-types.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

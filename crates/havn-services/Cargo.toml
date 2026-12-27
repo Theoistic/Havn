@@ -1,0 +1,11 @@
+[package]
+name = "havn-services"
+description = "Managed databases as plug-ins behind one ServicePlugin trait: recipes for their containers and the commands run in them."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

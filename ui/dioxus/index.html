@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Havn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="modulepreload" href="{{files}}/havn-ui.js">
+<link rel="preload" href="{{files}}/havn-ui_bg.wasm" as="fetch" type="application/wasm" crossorigin>
+</head>
+<body>
+<div id="main"></div>
+<script type="module">
+import start from "{{files}}/havn-ui.js";
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[Unit]
+Description=Havn, which runs the apps on this server
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+# It is tried again for as long as it takes: Docker may be the slow one.
+StartLimitIntervalSec=0
+
+[Service]
+# Havn says when everything it serves is open. An update of itself counts on
+# that, and on being started again below.
+Type=notify
+# A new version that is not ready gives up by itself after five minutes, and
+# says why.
+TimeoutStartSec=600
+ExecStart=/usr/local/bin/havn server --config /etc/havn/havn.toml --proxy
+# HAVN_BOOTSTRAP_TOKEN, the operator's token for the command line.
+EnvironmentFile=/etc/havn/havn.env
+# Havn exits rather than go on with a state that no longer moves. The apps'
+# containers keep running meanwhile.
+Restart=always
+RestartSec=5
+# Requests under way get ten seconds to finish.
+TimeoutStopSec=60
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

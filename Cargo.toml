@@ -1,0 +1,159 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "ui/contract", "ui/core", "ui/demo", "ui/http", "ui/dioxus", "tools/arch-check", "tools/xtask"]
+# `ui/dioxus` targets wasm32 and is built by `cargo xtask`, so plain `cargo build` / `cargo test`
+# at the workspace root leave it alone.
+default-members = ["crates/*", "ui/contract", "ui/core", "ui/demo", "ui/http", "tools/arch-check", "tools/xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+# No licence has been chosen yet. Set `license` here once there is one.
+
+[workspace.dependencies]
+# Havn crates. The allowed dependency directions are listed in docs/architecture.md and
+# enforced by `cargo test -p arch-check`.
+havn-advisor = { path = "crates/havn-advisor" }
+havn-agent = { path = "crates/havn-agent" }
+havn-api = { path = "crates/havn-api" }
+havn-api-types = { path = "crates/havn-api-types" }
+havn-client = { path = "crates/havn-client" }
+havn-engine = { path = "crates/havn-engine" }
+havn-link = { path = "crates/havn-link" }
+havn-proxy = { path = "crates/havn-proxy" }
+havn-release = { path = "crates/havn-release" }
+havn-remote = { path = "crates/havn-remote" }
+havn-runtime-api = { path = "crates/havn-runtime-api" }
+havn-runtime-docker = { path = "crates/havn-runtime-docker" }
+havn-runtime-mock = { path = "crates/havn-runtime-mock" }
+havn-services = { path = "crates/havn-services" }
+havn-storage = { path = "crates/havn-storage" }
+havn-types = { path = "crates/havn-types" }
+havn-ui-contract = { path = "ui/contract" }
+havn-ui-core = { path = "ui/core" }
+havn-ui-demo = { path = "ui/demo" }
+havn-ui-http = { path = "ui/http" }
+
+# Third-party crates, versioned in one place.
+anyhow = "1"
+async-trait = "0.1"
+# Signs and checks releases. The TLS of the proxy and the clients is built on it.
+aws-lc-rs = { version = "1", default-features = false }
+axum = "0.8"
+base64 = "0.22"
+bollard = "0.22"
+# The models bollard has, with what BuildKit says decoded.
+bollard-stubs = { version = "1.57.0-rc.29.10.0", features = ["buildkit"] }
+chacha20poly1305 = "0.10"
+clap = { version = "4", features = ["derive", "env"] }
+dioxus = "0.7"
+flate2 = "1"
+futures-core = "0.3"
+futures-util = "0.3"
+gloo-timers = "0.3"
+# The IANA time zone database, compiled in: no files are read, in the
+# browser or on the server.
+jiff = { version = "1", default-features = false, features = ["std", "tzdb-bundle-always"] }
+jiff-tzdb = "1"
+# Sends email (`havn`), on the same rustls and trust in certificates as reqwest.
+lettre = { version = "0.11.26", default-features = false }
+# Reads the documentation of the website (`xtask`).
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+reqwest = { version = "0.13", default-features = false }
+# The object store (`havn-storage`): the S3 protocol, signatures included.
+s3s = "0.17"
+socket2 = { version = "0.6", features = ["all"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+sysinfo = { version = "0.40", default-features = false, features = ["component", "disk", "system", "user"] }
+tar = "0.4"
+thiserror = "2"
+tokio = "1"
+tokio-stream = "0.1"
+tokio-util = "0.7"
+toml = "0.9"
+# Always of the version of `wasm-bindgen` in Cargo.lock: cargo sees to that.
+wasm-bindgen-cli-support = "0.2"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+uuid = { version = "1", features = ["v4"] }
+webauthn-rs = "0.6"
+# The reverse proxy (`havn-proxy`): HTTP, TLS and certificates.
+bytes = "1"
+http = "1"
+http-body-util = "0.1"
+hyper = "1"
+hyper-util = "0.1"
+rcgen = { version = "0.14", default-features = false }
+# The ACME client for Let's Encrypt, on the same rustls and aws-lc-rs as the proxy.
+instant-acme = { version = "0.8", default-features = false, features = ["aws-lc-rs", "hyper-rustls"] }
+rustls = { version = "0.23", default-features = false }
+rustls-pki-types = "1"
+# Trusts the certificates the system trusts, as reqwest does.
+rustls-platform-verifier = "0.7"
+tokio-rustls = { version = "0.26", default-features = false }
+x509-parser = "0.17"
+# Wildcard certificates (`havn`'s DNS providers): asks a zone's own name
+# servers.
+hickory-resolver = { version = "0.26", default-features = false, features = ["system-config", "tokio"] }
+# The link to another server (`havn-link`): many streams over one connection.
+yamux = "0.14"
+# Backups on other servers (`havn-remote`): SSH on the same aws-lc-rs as the
+# proxy's TLS, and SFTP over it.
+russh = { version = "0.66", default-features = false, features = ["aws-lc-rs", "cipher-aes-ctr", "cipher-aes-gcm", "kex-ecdh", "key-ecdsa", "key-rsa"] }
+russh-sftp = "4"
+# What signs and reads what S3 and Route 53 are asked.
+hmac = "0.13"
+percent-encoding = "2"
+quick-xml = { version = "0.42", features = ["serialize"] }
+# Only for the software passkey in havn-engine's tests.
+p256 = "0.14"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+# Disk space: debug symbols made the build folder tens of gigabytes (every
+# test program carries its own copy), and incremental caches add more.
+# Both are off. A panic still names the function; for a debugger session,
+# run with `CARGO_PROFILE_DEV_DEBUG=true` for that one build.
+[profile.dev]
+debug = false
+incremental = false
+
+# The UI's tests press thousands of buttons against a simulated cluster.
+# Unoptimised that takes minutes, so these three crates are always optimised.
+[profile.dev.package.havn-ui-contract]
+opt-level = 2
+
+[profile.dev.package.havn-ui-core]
+opt-level = 2
+
+[profile.dev.package.havn-ui-demo]
+opt-level = 2
+
+# With them it looks for the server of Dioxus' own tools all the time, which
+# is not used here.
+[profile.dev.package.dioxus-web]
+debug-assertions = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# `cargo xtask` builds the web UI with this profile: small, as browsers
+# download it. wasm-bindgen reads custom sections that stripping removes, so
+# this one keeps them, and wasm-bindgen drops what nobody needs.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+strip = false

@@ -1,0 +1,300 @@
+/*
+ * The chart on the home page, which tools/site_harbour.py draws. By day it is
+ * a printed map, by night the same map on a ship's screen: each colour is
+ * given twice, as `light-dark(day, night)`. Where the chart lies on the page
+ * is in site.css.
+ */
+.hero {
+    --sea-30: light-dark(#d6ebf7, #0c2136);
+  --sea-20: light-dark(#c6e3f3, #0e2841);
+  --sea-10: light-dark(#b0d8ee, #113354);
+  --sea-6: light-dark(#9accea, #164569);
+  --sea-4: light-dark(#87c4e5, #1b5780);
+  --sea-2: light-dark(#74bbdf, #226c97);
+  --fathom: light-dark(#4f93bd, #3f7ba6);
+  --depths: light-dark(#2f6488, #8fb4d0);
+
+  --ground: light-dark(#e9eef0, #293743);
+  --dusk: light-dark(#6d8798, #0d1a27);
+  --glow: light-dark(#ffffff, #8fb0c6);
+  --strand: light-dark(#a9d6d2, #2c6d7c);
+  --shoreline: light-dark(#1f4058, #d3e4f0);
+  --level: light-dark(#7d9bad, #6d8ca1);
+  --green: light-dark(#cfe6da, #28504f);
+  --tree: light-dark(#6fae98, #3d8273);
+  --tree-lit: light-dark(#9accb8, #63ab96);
+  --street: light-dark(#ffffff, #51677a);
+  --house: light-dark(#a9bac6, #8da2b4);
+  --slate: light-dark(#869dae, #6d8498);
+  --house-line: light-dark(#56707f, #1f2d3a);
+  --civic: light-dark(#c4d2dc, #b3c4d1);
+  --concrete: light-dark(#fbfdfe, #a9bccb);
+  --apron: light-dark(#d5dfe6, #566d80);
+  --plaza: light-dark(#eaf0f3, #3a4b5a);
+  --walkway: light-dark(#ffffffb0, #6d849640);
+  --slope: light-dark(#23465c40, #0b172459);
+  --iron: light-dark(#2c4a60, #14222f);
+  --heap: light-dark(#4a6273, #16232f);
+  --rock-0: light-dark(#8399a8, #475d6f);
+  --rock-1: light-dark(#a6b8c4, #627b8e);
+  --rock-2: light-dark(#c5d2da, #7f97a9);
+  --rock-edge: light-dark(#ffffff, #b4c6d4);
+  --shadow: light-dark(#12324a, #030a12);
+
+  --hull: light-dark(#17344b, #f3f8fc);
+  --plating: light-dark(#c5d3dd, #7890a3);
+  --low: light-dark(#15396b, #0f3566);
+  --crane: light-dark(#17344b, #f3f8fc);
+  --board: light-dark(#17344b, #0f2538);
+  --hull-ink: light-dark(#ffffff, #ffffff);
+  --white: light-dark(#ffffff, #eef4f9);
+  --navy: light-dark(#2a62a8, #2f6db5);
+  --sky: light-dark(#6fb4e4, #78bdec);
+  --teal: light-dark(#23968c, #2fa89b);
+  --snow: light-dark(#f7fafc, #dbe6ee);
+  --coral: light-dark(#d94a5e, #ee6679);
+  --red: light-dark(#d21f35, #ff5468);
+  --grass: light-dark(#0c8a56, #2fd198);
+  --plan: light-dark(#0b4f86, #a6d6fb);
+  --visitor: light-dark(#0b4f86, #ffffff);
+}
+
+/* `path.name` and not `.harbour .name`: what is drawn with <use> cannot be
+   reached through its ancestors, and it has to weigh as much as `.harbour path`. */
+.harbour path, .harbour use { fill: inherit; }
+
+/* the sea */
+.harbour .sea path { stroke: none; }
+path.t30 { fill: var(--sea-30); }
+path.t20 { fill: var(--sea-20); }
+path.t10 { fill: var(--sea-10); }
+path.t6 { fill: var(--sea-6); }
+path.t4 { fill: var(--sea-4); }
+path.t2 { fill: var(--sea-2); }
+path.graticule { fill: none; stroke: var(--fathom); stroke-width: .6; opacity: .28; }
+path.fathom { fill: none; stroke-width: .6; opacity: .75; }
+path.fathom.index { stroke-width: 1.1; }
+#offing stop { stop-color: var(--fathom); }
+#offing .band-0 { stop-opacity: .3; }
+#offing .band-1 { stop-opacity: .5; }
+#offing .band-2 { stop-opacity: .75; }
+.deep text { fill: var(--depths); font: 10.5px var(--sans); text-anchor: middle; dominant-baseline: central; }
+.soundings { fill: var(--depths); font: italic 14.5px var(--serif); text-anchor: middle; opacity: .9; }
+.soundings tspan { font-size: 9.5px; }
+.soundings.far { opacity: .38; }
+.waters { fill: var(--depths); font: italic 17px var(--serif); letter-spacing: .34em; opacity: .55; }
+
+/* the land */
+use.strand { fill: none; stroke: var(--strand); stroke-width: 7; stroke-linejoin: round; }
+use.ground { fill: var(--ground); stroke: none; }
+path.dusk { fill: var(--dusk); opacity: .17; }
+path.glow { fill: var(--glow); opacity: .1; }
+path.green { fill: var(--green); }
+path.level { fill: none; stroke: var(--level); stroke-width: .5; opacity: .75; }
+path.level.index { stroke-width: 1; }
+.heights { fill: var(--level); font: 8.5px var(--sans); text-anchor: middle; }
+.heights text { dominant-baseline: central; }
+path.stream { fill: none; stroke: var(--sea-4); stroke-width: 3.2; }
+path.walk { fill: none; stroke: var(--street); stroke-width: 1; stroke-dasharray: 3 2; }
+.streets path { fill: none; stroke: var(--street); stroke-linecap: round; }
+path.square { fill: var(--plaza); stroke: var(--house-line); stroke-width: .6; }
+#paving path { fill: none; stroke: var(--house-line); stroke-width: .5; opacity: .3; }
+path.promenade { fill: none; stroke: var(--walkway); stroke-width: 30; }
+path.cast, use.cast { fill: var(--shadow); stroke: none; opacity: .42; }
+use.house { fill: var(--house); stroke: var(--house-line); stroke-width: .5; }
+use.house.slate { fill: var(--slate); }
+path.slope { fill: var(--slope); }
+use.crowns { fill: none; stroke: var(--tree); stroke-width: 5.4; stroke-linecap: round; }
+use.crowns.small { stroke: var(--tree-lit); stroke-width: 3.8; }
+use.crowns.cast { stroke: var(--shadow); }
+path.wood { fill: none; stroke: var(--tree); stroke-width: 4; stroke-linecap: round; opacity: .5; }
+use.civic { fill: var(--civic); stroke: var(--house-line); stroke-width: .6; }
+path.turf { fill: var(--green); }
+path.mown { fill: var(--tree); opacity: .22; }
+path.chalk { fill: none; stroke: var(--white); stroke-width: .9; opacity: .75; }
+path.yard { fill: var(--green); }
+path.roof, circle.roof { fill: var(--white); stroke: var(--house-line); stroke-width: .5; }
+path.ridge { fill: none; stroke: var(--house-line); stroke-width: .5; opacity: .7; }
+path.wall { fill: var(--house); stroke: var(--house-line); stroke-width: .5; }
+path.ray { fill: none; stroke: var(--house); stroke-width: .7; }
+path.gun { fill: none; stroke: var(--shoreline); stroke-width: 1.2; }
+path.cliff { fill: none; stroke: var(--shoreline); stroke-width: .6; opacity: .7; }
+use.shoreline { fill: none; stroke: var(--shoreline); stroke-width: 1.3; stroke-linejoin: round; }
+.names { fill: var(--shoreline); font: 600 10.5px var(--sans); letter-spacing: .1em; }
+.place { fill: var(--ink); font: 650 16px var(--sans); paint-order: stroke; stroke: color-mix(in srgb, var(--street) 75%, var(--ground)); stroke-width: 4px; stroke-linejoin: round; }
+
+/* the works */
+path.heap { fill: var(--heap); stroke: var(--glow); stroke-width: 1.1; stroke-linejoin: round; }
+path.rock { fill: var(--rock-1); }
+path.rock.tone-0 { fill: var(--rock-0); }
+path.rock.tone-2 { fill: var(--rock-2); }
+path.rock-edge { fill: none; stroke: var(--rock-edge); stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+path.slab, circle.slab { fill: var(--concrete); stroke: var(--iron); stroke-width: .8; }
+path.joint, path.kerb { fill: none; stroke: var(--iron); stroke-width: .5; opacity: .5; }
+path.parapet { fill: none; stroke: var(--white); stroke-width: 2; }
+path.rail { fill: none; stroke: var(--iron); stroke-width: .7; opacity: .6; }
+path.post { fill: none; stroke: var(--iron); stroke-width: 1.7; stroke-linecap: round; }
+path.fender { fill: none; stroke: var(--iron); stroke-width: 3; stroke-linecap: round; }
+path.apron { fill: var(--apron); stroke: var(--iron); stroke-width: .7; }
+path.cope { fill: none; stroke: var(--iron); stroke-width: .7; }
+path.hall { fill: var(--civic); stroke: var(--house-line); stroke-width: .6; }
+path.finger { fill: none; stroke: var(--concrete); stroke-width: 1.4; }
+path.keel { fill: var(--white); stroke: var(--iron); stroke-width: .4; }
+path.well { fill: var(--navy); }
+path.rubber { fill: var(--iron); }
+path.spar { fill: none; stroke: var(--iron); stroke-width: .6; }
+
+/* cranes */
+path.foot, path.weight { fill: var(--iron); }
+path.carriage { fill: var(--navy); }
+path.web { fill: none; stroke: var(--crane); stroke-width: .6; }
+path.boom { fill: none; stroke: var(--crane); stroke-width: 1.1; }
+path.cabin { fill: var(--white); stroke: var(--iron); stroke-width: .5; }
+path.pane { fill: var(--navy); }
+path.spreader { fill: none; stroke: var(--crane); stroke-width: .8; }
+
+/* the ships */
+path.hull { fill: var(--hull); }
+path.plating { fill: var(--plating); }
+path.camber { fill: var(--shadow); opacity: .13; }
+path.railing { fill: none; stroke: var(--iron); stroke-width: .6; stroke-dasharray: .7 1.9; }
+path.hatch { fill: var(--iron); opacity: .55; }
+path.lashing { fill: var(--white); }
+path.gear, path.bitts { fill: var(--iron); }
+path.bitts { stroke: var(--iron); stroke-width: 1.5; stroke-linecap: round; }
+path.chain, path.spray { fill: none; stroke: var(--iron); stroke-width: .8; }
+path.shade { fill: var(--shadow); opacity: .38; }
+path.white { fill: var(--white); }
+path.funnel { fill: var(--navy); }
+path.band { fill: var(--note); }
+path.pipe, path.dome { fill: none; stroke: var(--iron); stroke-width: 1.5; stroke-linecap: round; }
+path.dome { stroke: var(--plating); stroke-width: 2.6; }
+path.coaming { fill: none; stroke: var(--plating); stroke-width: .5; opacity: .7; }
+path.lifeboat { fill: var(--coral); }
+path.glass { fill: none; stroke: var(--iron); stroke-width: 1.2; stroke-dasharray: 2.1 .4; }
+path.fine { fill: none; stroke: var(--iron); stroke-width: .4; opacity: .6; }
+path.board { fill: var(--board); }
+path.navy { fill: var(--navy); }
+path.sky { fill: var(--sky); }
+path.teal { fill: var(--teal); }
+path.snow { fill: var(--snow); }
+path.coral { fill: var(--coral); }
+path.low { fill: var(--low); opacity: .25; }
+path.gleam { fill: none; stroke: var(--white); stroke-width: .5; opacity: .4; }
+path.stencil { fill: var(--white); opacity: .55; }
+#ribs path { fill: none; stroke: var(--shadow); stroke-width: .35; opacity: .3; }
+path.cleats { fill: none; stroke: var(--white); stroke-width: 2.4; stroke-dasharray: 1 3.6; opacity: .7; }
+path.seam { fill: none; stroke: var(--shadow); stroke-width: .4; opacity: .55; }
+.stacks { opacity: .8; }
+path.moorings { fill: none; stroke: var(--concrete); stroke-width: .7; opacity: 0; transition: opacity .3s; }
+.ship[transform$="rotate(0)"]:not([data-state]) path.moorings { opacity: .85; }
+.ship text { fill: var(--hull-ink); font: 750 23px var(--sans); letter-spacing: -.02em; text-anchor: middle; }
+
+use.wake { fill: var(--white); opacity: .3; transition: opacity .8s; }
+.ship[transform$="rotate(0)"] use.wake { opacity: 0; }
+.built { transition: opacity .5s; }
+use.drawn { opacity: 0; transition: opacity .5s; }
+.ship[data-state="building"] .built { opacity: 0; }
+.ship[data-state="building"] .drawn { opacity: 1; }
+.ship[data-state="building"] text { fill: var(--plan); }
+path.sheet { fill: var(--water); opacity: .85; }
+path.frames, path.holds, path.outline, path.keelson { fill: none; stroke: var(--plan); stroke-width: .6; }
+path.frames { opacity: .45; }
+path.holds { opacity: .8; }
+path.outline { stroke-width: 1.5; }
+path.outline.board { fill: var(--water); stroke-width: .8; }
+path.keelson { stroke-dasharray: 9 2.5 1.5 2.5; }
+
+/* the signs */
+.harbour .rose { opacity: .8; }
+.harbour .rose circle { fill: none; stroke: var(--note); }
+.harbour .rose .ring { stroke-width: .7; stroke-dasharray: none; }
+.harbour .rose .disc { fill: var(--water); fill-opacity: .6; stroke: none; }
+.rose text { fill: var(--note); font: 7.5px var(--sans); text-anchor: middle; }
+.harbour .rose .pale { fill: var(--water); stroke: var(--note); stroke-width: .7; stroke-linejoin: round; }
+.harbour .rose .full { fill: var(--note); stroke: var(--note); stroke-width: .7; stroke-linejoin: round; }
+.harbour .rose .hub { fill: var(--water); stroke-width: 1; stroke-dasharray: none; }
+.harbour .leading { fill: none; stroke: var(--note); stroke-width: 2.2; stroke-dasharray: 13 7; }
+use.free { fill: none; stroke: var(--note); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .7; }
+.leading-name { fill: var(--note); font: italic 21px var(--serif); paint-order: stroke; stroke: var(--water); stroke-width: 4px; stroke-linejoin: round; }
+.leading-name.near { display: none; }
+.beam path { opacity: .19; }
+/* As its name says: two flashes, and dark for the rest of ten seconds. */
+.beam, .lights .flash { animation: flash 10s linear infinite; }
+@keyframes flash { 0%, 24%, 100% { opacity: .4; } 4%, 8%, 16%, 20% { opacity: 1; } 12% { opacity: .45; } }
+#ray stop, #glow stop { stop-color: var(--note); }
+#ray .spent, #glow .spent { stop-opacity: 0; }
+.lights .tower { fill: var(--white); stroke: var(--iron); stroke-width: .8; }
+.lights .gallery { fill: var(--red); }
+.lights .lantern { fill: var(--white); }
+.lights .green-lantern { fill: var(--grass); }
+path.stair { fill: none; stroke: var(--iron); stroke-width: .8; }
+.ripple { fill: none; stroke: var(--white); stroke-width: .8; opacity: .5; }
+.light-names { fill: var(--note); font: italic 10.5px var(--serif); }
+.harbour .port { fill: var(--red); stroke: var(--iron); stroke-width: .7; }
+.harbour .starboard { fill: var(--grass); stroke: var(--iron); stroke-width: .7; }
+path.hoop { fill: none; stroke: var(--white); stroke-width: 1.2; }
+
+/* The visitors: dashes without a length, which only their round ends make dots. */
+.harbour .roads path { fill: none; stroke: var(--visitor); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 10 0 13 0 11; animation: walk 3.4s linear infinite; }
+.harbour .roads path:nth-child(2) { stroke-dasharray: 0 12 0 9 0 13; animation-duration: 3.1s; }
+.harbour .roads path:nth-child(3) { stroke-dasharray: 0 9 0 14 0 11; animation-duration: 3.7s; }
+.harbour .roads path:nth-child(4) { stroke-dasharray: 0 13 0 11 0 10; animation-duration: 3.2s; }
+.harbour .roads path:nth-child(5) { stroke-dasharray: 0 11 0 10 0 13; animation-duration: 3.6s; }
+@keyframes walk { to { stroke-dashoffset: -34; } }
+.harbour .gate circle { fill: var(--page); stroke: var(--ink); stroke-width: 2; }
+.harbour .gate .rim { fill: none; stroke-width: .7; opacity: .6; }
+.harbour .gate path { fill: none; stroke: var(--ink); stroke-width: 2.3; stroke-linecap: round; }
+.lamp { visibility: hidden; translate: -24px 0; }
+.lamp circle { fill: var(--page); stroke: var(--ink); stroke-width: 2.5; }
+.harbour .lamp path { fill: none; stroke: var(--page); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lamp[data-state] { visibility: visible; }
+.harbour .lamp[data-state="asking"] path { stroke: var(--ink); stroke-width: 3.6; stroke-dasharray: 0 5.5; animation: ask 1.1s steps(3, jump-none) infinite; }
+.lamp[data-state="good"] circle { fill: var(--good); stroke: var(--good); }
+.lamp[data-state="bad"] circle { fill: var(--bad); stroke: var(--bad); }
+
+/* Gulls, high above the chart: their shadows fall far from them. */
+.gulls { position: absolute; inset: 0 0 auto auto; width: calc(840 * var(--unit)); height: var(--chart); pointer-events: none; }
+.gull { offset-path: path("M400 150C520 50 700 120 680 260S480 420 400 330 310 220 400 150z"); filter: drop-shadow(9px 15px .8px rgb(3 10 18 / .4)); animation: glide 34s linear infinite; }
+#gull path { fill: #f4f8fb; }
+#gull .tips { fill: #2b3947; }
+.gull:nth-child(2) { offset-path: path("M410 135C560 40 740 140 700 280S470 430 390 320 300 230 410 135z"); animation-delay: -1.6s; }
+.gull:nth-child(3) { offset-path: path("M560 560C660 480 790 520 760 620S560 720 480 680 470 630 560 560z"); animation: glide 27s linear -9s infinite reverse; offset-rotate: auto 180deg; }
+@keyframes glide { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.harbour.away * { animation-play-state: paused !important; }
+
+/* The narrower the page, the more of the chart lies under the words. */
+@media (max-width: 1400px) {
+  .soundings .band-0 { display: none; }
+  #offing .band-0, #offing .band-1 { stop-opacity: .25; }
+}
+@media (max-width: 1180px) {
+  .leading-name { display: none; }
+  .leading-name.near { display: block; }
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+  .soundings .band-1, .deep .band-1 { display: none; }
+  #offing .band-2 { stop-opacity: .3; }
+}
+/* Here it would lie on the words. */
+@media (min-width: 961px) and (max-width: 1020px) {
+  .leading-name.near { display: none; }
+}
+@media (max-width: 960px) {
+  .gulls { display: none; }
+  #offing stop { stop-opacity: 1; }
+  .leading-name.near { font-size: 26px; }
+  .soundings { font-size: 19px; }
+  .soundings tspan { font-size: 12px; }
+  .soundings text:nth-child(2n) { display: none; }
+  .light-names, .waters { display: none; }
+  .names { font-size: 12px; letter-spacing: .02em; }
+  .heights, .deep { display: none; }
+  .place { font-size: 21px; }
+  .fathom { opacity: .5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gulls { display: none; }
+  .harbour :is(.roads path, .lamp path, .beam, .flash) { animation: none !important; }
+  .built, use.drawn, use.wake, path.moorings { transition: none; }
+}

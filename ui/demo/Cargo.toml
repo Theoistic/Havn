@@ -1,0 +1,16 @@
+[package]
+name = "havn-ui-demo"
+description = "A simulated cluster for the web UI to run against: seeded data, time that passes, commands that take effect, and things that go wrong on request."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+havn-types.workspace = true
+havn-ui-core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

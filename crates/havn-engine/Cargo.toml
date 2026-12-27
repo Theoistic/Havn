@@ -1,0 +1,44 @@
+[package]
+name = "havn-engine"
+description = "The server side of the UI contract: owns the installation's state, carries out the UI's commands on a container runtime, and keeps it all on disk."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chacha20poly1305 = { workspace = true, features = ["stream"] }
+flate2.workspace = true
+futures-util.workspace = true
+havn-advisor.workspace = true
+havn-runtime-api.workspace = true
+havn-services.workspace = true
+havn-types.workspace = true
+havn-ui-contract.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sysinfo.workspace = true
+tar.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util", "rt-multi-thread", "sync", "time", "macros"] }
+tokio-util = { workspace = true, features = ["rt"] }
+tracing.workspace = true
+uuid.workspace = true
+webauthn-rs.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+base64.workspace = true
+havn-proxy.workspace = true
+havn-runtime-mock.workspace = true
+havn-ui-core.workspace = true
+havn-ui-demo.workspace = true
+p256.workspace = true
+rcgen = { workspace = true, features = ["aws_lc_rs", "pem"] }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "test-util", "time"] }
+# Reads what the engine logs (`tests/support/logs.rs`).
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

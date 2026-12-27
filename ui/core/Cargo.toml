@@ -1,0 +1,13 @@
+[package]
+name = "havn-ui-core"
+description = "The web UI as a state machine: screens, actions and the page vocabulary, with no UI framework."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+havn-types.workspace = true
+havn-ui-contract.workspace = true
+
+[lints]
+workspace = true

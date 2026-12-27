@@ -1,0 +1,31 @@
+[package]
+name = "havn-proxy"
+description = "The reverse proxy that puts apps on the network: routes by host name to the containers the engine names, serves HTTPS by SNI for the certificates the engine hands it, gets certificates over ACME, and counts requests per app."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+bytes.workspace = true
+havn-types.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+hyper = { workspace = true, features = ["client", "server", "http1", "http2"] }
+hyper-util = { workspace = true, features = ["client-legacy", "http1", "http2", "server", "server-auto", "server-graceful", "tokio"] }
+instant-acme.workspace = true
+rcgen = { workspace = true, features = ["aws_lc_rs", "pem"] }
+rustls = { workspace = true, features = ["aws_lc_rs", "std", "tls12", "logging"] }
+rustls-pki-types = { workspace = true, features = ["std"] }
+serde_json.workspace = true
+socket2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tokio-rustls = { workspace = true, features = ["aws_lc_rs", "tls12", "logging"] }
+tracing.workspace = true
+x509-parser.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[lints]
+workspace = true

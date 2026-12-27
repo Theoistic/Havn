@@ -1,0 +1,5 @@
+# Stored with LF; a working copy keeps what the system uses.
+* text=auto
+*.sh text eol=lf
+*.png binary
+*.woff2 binary

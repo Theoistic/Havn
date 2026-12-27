@@ -1,0 +1,39 @@
+[package]
+name = "havn-runtime-docker"
+description = "ContainerRuntime for Docker Engine (Linux) and Docker Desktop (Windows). The only crate that may depend on bollard."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+# `time` makes bollard parse the engine's timestamps for us, and `buildkit`
+# answers what BuildKit asks during a build. It needs none of its ciphers.
+bollard = { workspace = true, features = ["buildkit_providerless", "time"] }
+bollard-stubs.workspace = true
+futures-util.workspace = true
+havn-runtime-api.workspace = true
+havn-types.workspace = true
+# Docker's API over a connection that is handed in.
+hyper = { workspace = true, features = ["client", "http1"] }
+hyper-util = { workspace = true, features = ["tokio"] }
+# What the archive of an image says is in it.
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+time = { version = "0.3", features = ["parsing"] }
+tracing.workspace = true
+uuid.workspace = true
+# Writes to the input of a command run inside a container, reads a build's
+# output on a task of its own, and connects to the engine's socket.
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+
+[dev-dependencies]
+async-trait.workspace = true
+# Engines that a link leads to, on this machine.
+havn-link.workspace = true
+tar.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

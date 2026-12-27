@@ -1,0 +1,75 @@
+[package]
+name = "havn"
+description = "The Havn binary: control plane, agent and CLI in one, chosen by subcommand."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+default = ["docker", "mock"]
+# Container runtime backends compiled into the binary. A new engine is a
+# new feature here and one line in `src/runtimes.rs`.
+docker = ["dep:havn-runtime-docker"]
+mock = ["dep:havn-runtime-mock"]
+# Embed the built web UI from `ui/dist/public`. Off by default so the
+# workspace builds without building the UI first.
+embed-ui = ["dep:rust-embed", "dep:mime_guess"]
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+clap.workspace = true
+futures-util.workspace = true
+havn-agent.workspace = true
+havn-api.workspace = true
+havn-api-types.workspace = true
+havn-client = { workspace = true, features = ["tls"] }
+havn-engine.workspace = true
+havn-link.workspace = true
+havn-proxy.workspace = true
+havn-release.workspace = true
+havn-remote.workspace = true
+havn-runtime-api.workspace = true
+havn-runtime-docker = { workspace = true, optional = true }
+havn-runtime-mock = { workspace = true, optional = true }
+havn-storage.workspace = true
+havn-types.workspace = true
+havn-ui-contract.workspace = true
+# Asks a zone's own name servers for a record (`src/dns/lookup.rs`).
+hickory-resolver.workspace = true
+# The connection of an agent to Havn (`src/agent/dial.rs`): the socket, TLS and
+# HTTP by hand, since it becomes a link.
+http-body-util.workspace = true
+hyper = { workspace = true, features = ["client", "http1"] }
+hyper-util = { workspace = true, features = ["tokio"] }
+rustls-platform-verifier.workspace = true
+tokio-rustls = { workspace = true, features = ["aws_lc_rs", "tls12"] }
+# Sends email (`src/senders/mail.rs`). Not with its `tracing` feature, which
+# writes the login to the log.
+lettre = { workspace = true, features = ["aws-lc-rs", "builder", "rustls-platform-verifier", "smtp-transport", "tokio1-rustls"] }
+mime_guess = { version = "2", optional = true }
+quick-xml.workspace = true
+# Asks image registries whether they answer (`src/probe.rs`), Git hosts for
+# their branches (`src/git.rs`), DNS providers for records (`src/dns/`) and
+# the feed for new versions of Havn (`src/update/feed.rs`), and sends alerts
+# (`src/senders/web.rs`).
+reqwest = { workspace = true, features = ["rustls"] }
+rust-embed = { version = "8", optional = true }
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "time"] }
+tokio-util = { workspace = true, features = ["rt"] }
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+# The commands the web UI's screens print are held against `src/cli.rs`.
+havn-ui-core.workspace = true
+havn-ui-demo.workspace = true
+# The certificates of the servers the tests talk to.
+rcgen = { workspace = true, features = ["aws_lc_rs"] }
+tokio = { workspace = true, features = ["io-util", "sync"] }
+
+[lints]
+workspace = true

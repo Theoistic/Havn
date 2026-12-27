@@ -1,0 +1,81 @@
+# Havn's installation settings.
+#
+# `havn server` reads this file when it starts: ./havn.toml, or the file
+# given with --config (or HAVN_CONFIG). Restart Havn to apply a change.
+# Every setting may be left out; the value after it in this file is then
+# not used, and the default named in the comment is.
+
+# The name of the installation, shown on the sign-in page and on every page.
+# Default: the name of this server.
+cluster_name = "acme-production"
+
+# The address domains must point to: this server's public IPv4 address, or a
+# name that resolves to all of its addresses. Its IPv6 addresses Havn finds
+# out by itself. Shown on every app's Domains page.
+# Default: 127.0.0.1
+public_address = "203.0.113.10"
+
+# Every app is reachable at <app>.<app_suffix> without setting anything up.
+# Point a wildcard DNS record (*.apps.example.com) at public_address. With
+# --proxy they are served over https: with one certificate for all once
+# Havn has a credential for the DNS provider (Admin, Havn itself), otherwise
+# with one for each app, which needs public_address.
+# Default: localhost (so apps are at http://<app>.localhost on this machine)
+app_suffix = "apps.example.com"
+
+# The installation's time zone, as an IANA name such as Europe/Copenhagen,
+# America/New_York or UTC. Freeze windows, schedules and nightly work are
+# read in it, whatever zone a person looks at them in.
+# Default: UTC
+time_zone = "Europe/Copenhagen"
+
+# The address people open Havn at. Passkeys are bound to its host name,
+# which must be a name, not an IP address: after a change everybody needs a
+# link to make another (havn people:link). With --proxy an https address is
+# served by Havn's proxy: point the name at this server, and Havn gets its
+# certificate from Let's Encrypt. Code is pushed to <public_url>/git/<app>.git
+# with a token as the password, so use https. Other servers join at this
+# address too, and only over https. --public-url (or HAVN_PUBLIC_URL) wins
+# over this.
+# Default: http://localhost and the port Havn listens on
+public_url = "https://havn.example.com"
+
+# Where Havn keeps its state, its encryption key and the code pushed to it.
+# Created if missing. An installation made with install.sh has /var/lib/havn
+# here and needs the line: without it Havn starts as a new, empty
+# installation in the default folder.
+# --data-dir (or HAVN_DATA_DIR) wins over this.
+# Default: havn-data, beside where Havn is started
+data_dir = "/var/lib/havn"
+
+# Where certificates for domains are asked for (ACME: HTTP-01, answered by
+# the proxy on port 80, and DNS-01 for wildcards). Let's Encrypt's staging server issues certificates
+# no browser trusts, with far higher limits: use it to try a server out.
+# A local Pebble (https://localhost:14000/dir) works once this system trusts
+# its root certificate. --acme-directory
+# (or HAVN_ACME_DIRECTORY) wins over this.
+# Default: https://acme-v02.api.letsencrypt.org/directory
+acme_directory = "https://acme-staging-v02.api.letsencrypt.org/directory"
+
+# Object storage: buckets spoken to with the S3 protocol, kept in the data
+# directory. Setting storage_listen turns it on (so does --storage, which
+# listens on 127.0.0.1:7090). --storage-listen (or HAVN_STORAGE_LISTEN)
+# wins over this. What is in buckets is on this server only until a place
+# to copy it to is set on the page Databases.
+# Default: off
+storage_listen = "0.0.0.0:7090"
+
+# The address S3 clients and linked apps are told to use: this server as
+# they reach it, without a path. Apps in containers cannot use 127.0.0.1.
+# With --proxy an https address is served by Havn's proxy, as public_url is.
+# --storage-url (or HAVN_STORAGE_URL) wins over this.
+# Default: http:// with the address and port of storage_listen when that is
+# one address of this server; http://localhost and the port when it is a
+# loopback address or every address (0.0.0.0)
+storage_url = "https://s3.example.com"
+
+# Another folder to look for new versions of Havn in, such as a copy on your
+# own web server. Whatever it holds must be signed with the release key this
+# Havn was built with; without such a key no updates are looked for.
+# Default: the address this Havn was built with
+update_from = "https://mirror.example.com/havn"

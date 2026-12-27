@@ -1,0 +1,92 @@
+# What the website is made of. `cargo xtask site` reads this file.
+
+name = "Havn"
+description = "Push your code and it runs, on a Linux server of your own: deploys, databases, storage, certificates, backups and alerts from one program."
+
+# Where the site is published, such as https://havn.example.com, without a
+# slash at the end. Left empty, the pages do not say which address is theirs,
+# there is no sitemap, and the page for lost addresses (404.html) takes the
+# site to be at the root of its host.
+address = "https://theoistic.github.io/Havn"
+
+# The documentation, in the order it is read. A page is the file
+# docs/<name>.md; its first heading is its title, and its first paragraph is
+# what lists of pages and search engines show.
+
+[[section]]
+title = "Start here"
+pages = ["what-is-havn", "try-havn", "install", "first-app"]
+
+[[section]]
+title = "Deploy"
+pages = [
+    "deploys",
+    "images",
+    "git-push",
+    "git-repositories",
+    "builds",
+    "release-command",
+    "image-scanning",
+    "ci",
+]
+
+[[section]]
+title = "Run apps"
+pages = [
+    "apps",
+    "marketplace",
+    "processes",
+    "health-checks",
+    "variables",
+    "domains",
+    "https",
+    "volumes",
+    "volume-backups",
+    "jobs",
+    "logs",
+]
+
+[[section]]
+title = "Keep data"
+pages = [
+    "databases",
+    "query-console",
+    "database-backups",
+    "database-upgrades",
+    "object-storage",
+    "bucket-copies",
+]
+
+[[section]]
+title = "Watch"
+pages = ["fleet", "alerts", "alert-channels", "advisor", "analytics"]
+
+[[section]]
+title = "Run Havn"
+pages = [
+    "servers",
+    "backup-targets",
+    "backup-havn",
+    "restore-havn",
+    "updates",
+    "rules",
+    "people",
+    "tokens",
+    "audit-log",
+]
+
+[[section]]
+title = "Connect"
+pages = ["ai-agents", "http-api"]
+
+[[section]]
+title = "Reference"
+pages = [
+    "cli",
+    "settings",
+    "app-environment",
+    "data-directory",
+    "security",
+    "limits",
+    "troubleshooting",
+]

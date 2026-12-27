@@ -1,0 +1,147 @@
+<link rel="stylesheet" href="{{root}}harbour.css">
+<section class="hero">
+<div class="pitch">
+<h1>Push your code.<br>It runs on a server of your own.</h1>
+<p>Havn turns a Linux server with Docker into a platform for your apps: deploys, databases, storage, certificates, backups and alerts, from one program that you install yourself.</p>
+<p class="actions">
+<a class="button" href="{{root}}docs/install/">Install Havn</a>
+<a class="button quiet" href="{{root}}demo/">Try the demo</a>
+</p>
+</div>
+<div class="harbour" id="harbour">
+{{harbour}}
+<svg class="gulls" viewBox="0 0 840 720" aria-hidden="true">
+<defs><g id="gull"><path d="M7.5 0Q6-1.5 3.6-1.5C4.6-5 4-8.5-1-14.5-9.5-19 1-10-.8-1.4L-6-.9-9-2V2L-6 .9-.8 1.4C1 10-9.5 19-1 14.5 4 8.5 4.6 5 3.6 1.5Q6 1.5 7.5 0z"/><path class="tips" d="M1.6-11.2Q0-13.4-1-14.5-3.4-16.2-5-16.6-2-13.8-.7-11.2zM1.6 11.2Q0 13.4-1 14.5-3.4 16.2-5 16.6-2 13.8-.7 11.2z"/></g></defs>
+<g><use class="gull" href="#gull"/><use class="gull" href="#gull"/><use class="gull" href="#gull"/></g>
+</svg>
+<div class="helm">
+<p id="telling">v41 is live, and all visitors go to it.</p>
+<p>
+<button type="button" class="button small" data-deploy="good" hidden>Deploy v42</button>
+<button type="button" class="button small quiet" data-deploy="bad" hidden>Deploy one that fails</button>
+</p>
+</div>
+</div>
+</section>
+
+<section class="ui contoured">
+<div class="wide">
+<h2>See every server and container on one page</h2>
+<p>The web UI shows how busy everything is, what needs you, and what to do about it. The demo is the same web UI on a cluster that is made up in your browser: break it as you like.</p>
+<a class="shot" href="{{root}}demo/#/"><img src="{{root}}pictures/fleet.png" alt="The Fleet page: three servers with their CPU, memory and disk, and a table of containers." width="2560" height="1720"></a>
+</div>
+</section>
+
+<section class="wide board">
+<h2>What is on board</h2>
+<div class="columns">
+<section>
+<svg class="sign" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 17.5 6.2 23h15.6l2.2-7.5H8L7 17.5zM10 15.5V11h5v4.5M15 13h5v2.5M12.5 11V6M12.5 6l4 2-4 1.5"/><path d="M3 26q2.7-2 5.5 0t5.5 0 5.5 0 5.5 0"/></svg>
+<h3>Deploy</h3>
+<ul>
+<li><a href="{{root}}docs/git-push/">Git push</a></li>
+<li><a href="{{root}}docs/git-repositories/">GitHub and GitLab</a></li>
+<li><a href="{{root}}docs/images/">Container images</a></li>
+<li><a href="{{root}}docs/release-command/">Migrations</a></li>
+<li><a href="{{root}}docs/image-scanning/">Image scanning</a></li>
+</ul>
+</section>
+<section>
+<svg class="sign" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="2.6"/><path d="M13 11.6C8 9 8.5 3.5 14 3.5c4.5 0 4.5 4.5 2 7.4M16.7 14.3c4.8-3 9.3.2 6.6 5-2.3 3.9-6.2 1.7-7.4-2M11.9 15.7c-.2 5.6-5.2 7.9-8 3.1-2.2-3.9 1.7-6.2 5.4-5.3"/></svg>
+<h3>Run</h3>
+<ul>
+<li><a href="{{root}}docs/processes/">Processes</a></li>
+<li><a href="{{root}}docs/domains/">Domains</a></li>
+<li><a href="{{root}}docs/https/">Certificates</a></li>
+<li><a href="{{root}}docs/variables/">Variables and secrets</a></li>
+<li><a href="{{root}}docs/jobs/">Scheduled jobs</a></li>
+</ul>
+</section>
+<section>
+<svg class="sign" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="5.5" r="2.5"/><path d="M14 8v16M9.5 11.5h9M4 16.5C4.5 21.5 8.5 24 14 24s9.5-2.5 10-7.5M2.5 18.5 4 16l2.5 1.7M21.5 17.7 24 16l1.5 2.5"/></svg>
+<h3>Keep</h3>
+<ul>
+<li><a href="{{root}}docs/databases/">Databases</a></li>
+<li><a href="{{root}}docs/object-storage/">Object storage</a></li>
+<li><a href="{{root}}docs/volumes/">Volumes</a></li>
+<li><a href="{{root}}docs/database-backups/">Nightly backups</a></li>
+<li><a href="{{root}}docs/database-upgrades/">Upgrades</a></li>
+</ul>
+</section>
+<section>
+<svg class="sign" viewBox="0 0 28 28" aria-hidden="true"><path d="M11.5 11h5l1.8 14H9.7zM10.5 11h7M12 11V7.5h4V11M11.5 7.5 14 5l2.5 2.5M11 17h6M8.5 25h11M8.5 8 3 6M8.5 10.5H3M19.5 8 25 6M19.5 10.5H25"/></svg>
+<h3>Watch</h3>
+<ul>
+<li><a href="{{root}}docs/fleet/">Servers and containers</a></li>
+<li><a href="{{root}}docs/logs/">Logs</a></li>
+<li><a href="{{root}}docs/alerts/">Alerts</a></li>
+<li><a href="{{root}}docs/advisor/">Advice</a></li>
+<li><a href="{{root}}docs/analytics/">Analytics</a></li>
+</ul>
+</section>
+<section>
+<svg class="sign" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="7.5"/><circle cx="14" cy="14" r="2.3"/><path d="M14 11.7V2.5M14 16.3v9.2M11.7 14H2.5M16.3 14h9.2M12.4 12.4 5.9 5.9M15.6 15.6l6.5 6.5M15.6 12.4l6.5-6.5M12.4 15.6l-6.5 6.5"/></svg>
+<h3>Steer</h3>
+<ul>
+<li><a href="{{root}}docs/servers/">More servers</a></li>
+<li><a href="{{root}}docs/people/">Passkeys</a></li>
+<li><a href="{{root}}docs/tokens/">Access tokens</a></li>
+<li><a href="{{root}}docs/rules/">Rules for deploys</a></li>
+<li><a href="{{root}}docs/audit-log/">Audit log</a></li>
+</ul>
+</section>
+</div>
+</section>
+
+<section class="ways contoured">
+<div class="wide">
+<h2>Use the web UI, the command line or an AI agent</h2>
+<p>All three send Havn the same commands, and the web UI has the most of them. The same checks hold for each, and the audit log says who sent what, and from where.</p>
+<div class="three">
+<div>
+<h3>In the browser</h3>
+<div class="stepper sample" aria-hidden="true"><span>web</span><b>−</b><strong>3</strong><b>+</b></div>
+<p>Changing replicas takes effect at once. <a href="{{root}}docs/processes/">Processes</a></p>
+</div>
+<div>
+<h3>In a terminal</h3>
+<pre class="sample" tabindex="0"><code>havn ps:scale shop web=3</code></pre>
+<p>One program: the server and its command line. <a href="{{root}}docs/cli/">Commands</a></p>
+</div>
+<div>
+<h3>By an agent</h3>
+<pre class="sample" tabindex="0"><code>{"app":"shop","process":"web","replicas":3}</code></pre>
+<p>The tool <code>scale</code>, over MCP. What agents may not do alone waits for you. <a href="{{root}}docs/ai-agents/">AI agents</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wide begin">
+<div>
+<h2>One command installs it</h2>
+<p>You need a server with systemd and Docker, ports 80 and 443, and two DNS records. A new Ubuntu server can <a href="{{root}}docs/install/#set-up-a-new-server">set itself up</a>, Docker included. The installer sets up the service and prints a link that makes you the first admin. Certificates come by themselves.</p>
+<p><a href="{{root}}docs/install/">The whole installation</a></p>
+</div>
+<pre tabindex="0"><code><b>./install.sh --url https://havn.example.com \
+  --apps apps.example.com --address 203.0.113.10</b>
+Starting havn 0.1.0 ...
+
+Nobody can sign in yet. To become the first admin,
+open this link within an hour:
+  https://havn.example.com/#link=...
+  (it works once; starting havn server again
+  makes a new one)</code></pre>
+</section>
+
+<section class="wide honest">
+<h2>What to know before you rely on it</h2>
+<ul>
+<li><strong>Havn is young.</strong> It is at version 0.1. It was tested against real Docker, databases and mail servers, but not yet with every outside service it can use.</li>
+<li><strong>The first server matters.</strong> Visitors of all apps come in through it. If it is gone, no app can be reached until it is back.</li>
+<li><strong>Everyone who signs in is an admin.</strong> There are no roles and no teams.</li>
+<li><strong>There are no compose files</strong> and no swarm: an app is one image with its processes.</li>
+</ul>
+<p><a href="{{root}}docs/limits/">Everything Havn does not do</a></p>
+</section>
+<script src="{{root}}harbour.js" defer></script>

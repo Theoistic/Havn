@@ -1,0 +1,12 @@
+[package]
+name = "havn-advisor"
+description = "Scaling and right-sizing rules: pure functions from usage figures to explained recommendations."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+havn-types.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,46 @@
+# Builds Havn for a version tag (v0.2.0) and leaves the files in a draft
+# release. It signs nothing: the release key is only on the owner's computer.
+# See docs/releasing.md.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: ${{ github.ref_name }}
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag is the version in Cargo.toml
+        run: grep -qx "version = \"${TAG#v}\"" Cargo.toml
+      - run: gh release create "$TAG" --draft --verify-tag --title "Havn ${TAG#v}" --notes ""
+      # What a new server runs to install this release.
+      - run: gh release upload "$TAG" packaging/setup.sh
+
+  package:
+    needs: draft
+    strategy:
+      matrix:
+        # The older Ubuntu, so that the program also runs on servers with an
+        # older C library.
+        os: [ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo xtask package
+      # The archive people install from, and the bare program that
+      # installations update themselves to.
+      - run: gh release upload "$TAG" target/package/havn-*

@@ -1,0 +1,29 @@
+[package]
+name = "havn-remote"
+description = "Carries whole files to and from storage outside the server: S3-compatible storage and SFTP servers."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+havn-engine.workspace = true
+havn-types.workspace = true
+hmac.workspace = true
+percent-encoding.workspace = true
+quick-xml.workspace = true
+reqwest = { workspace = true, features = ["rustls"] }
+russh.workspace = true
+russh-sftp.workspace = true
+serde.workspace = true
+sha2.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util", "net", "rt", "sync", "time"] }
+
+[dev-dependencies]
+havn-storage.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+uuid.workspace = true
+
+[lints]
+workspace = true

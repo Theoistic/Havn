@@ -1,0 +1,12 @@
+/target
+/ui/dist
+/ui/dioxus/target
+/ui/dioxus/dist
+.dioxus
+*.pdb
+__pycache__/
+
+# What a server started here keeps: its key, state, backups and logs.
+/havn-data
+/havn-data-*
+.env

@@ -1,0 +1,19 @@
+[Unit]
+Description=Havn's agent, which makes this server one of the servers of a Havn that runs on another one
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+# It is tried again for as long as it takes: Docker may be the slow one.
+StartLimitIntervalSec=0
+
+[Service]
+# The agent says when it is up. Whether Havn can be reached is another matter:
+# it goes on trying, and says so in its log.
+Type=notify
+ExecStart=/usr/local/bin/havn agent --data-dir /var/lib/havn-agent
+# The containers here keep running without it.
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

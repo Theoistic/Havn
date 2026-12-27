@@ -1,0 +1,18 @@
+[package]
+name = "havn-runtime-mock"
+description = "An in-memory container runtime. It proves havn-engine has no hidden Docker assumptions, and runs Havn with no engine installed."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+futures-util.workspace = true
+havn-runtime-api.workspace = true
+havn-types.workspace = true
+tar.workspace = true
+tokio = { workspace = true, features = ["sync", "time"] }
+tokio-stream = { workspace = true, features = ["sync", "time"] }
+
+[lints]
+workspace = true
